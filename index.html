@@ -166,6 +166,25 @@
     }
     .row-strip.dragging { cursor: grabbing; }
 
+    .row-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      cursor: pointer;
+      opacity: 0.5;
+      background: none;
+      border: none;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .row-arrow:hover { opacity: 0.9; }
+    .row-arrow.left { left: 4px; }
+    .row-arrow.right { right: 4px; }
+    .row-arrow svg { display: block; }
+
     /* 텍스트 컬럼 306px */
     .proj-text {
       width: 306px;
@@ -484,9 +503,13 @@ function buildRow(p) {
     return slot(src);
   }).join('');
 
+  const arrowL = `<button class="row-arrow left" aria-label="scroll left"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="13,2 3,14 13,26" stroke="black" stroke-width="1" fill="none"/></svg></button>`;
+  const arrowR = `<button class="row-arrow right" aria-label="scroll right"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="3,2 13,14 3,26" stroke="black" stroke-width="1" fill="none"/></svg></button>`;
   return `
     <div class="row">
+      ${arrowL}
       <div class="row-strip">${stripItems}</div>
+      ${arrowR}
     </div>`;
 }
 
@@ -544,6 +567,25 @@ function setupDrag() {
       strip._x = newX;
       strip.style.transform = `translateX(${newX}px)`;
     }, { passive: false });
+
+    /* 화살표 버튼 */
+    const STEP = 400;
+    row.querySelector('.row-arrow.left').addEventListener('click', () => {
+      const rowW = row.getBoundingClientRect().width;
+      const stripW = strip.getBoundingClientRect().width;
+      const minX = -(stripW - rowW + 8);
+      const newX = Math.min(0, (strip._x || 0) + STEP);
+      strip._x = newX;
+      strip.style.transform = `translateX(${newX}px)`;
+    });
+    row.querySelector('.row-arrow.right').addEventListener('click', () => {
+      const rowW = row.getBoundingClientRect().width;
+      const stripW = strip.getBoundingClientRect().width;
+      const minX = -(stripW - rowW + 8);
+      const newX = Math.max(minX, (strip._x || 0) - STEP);
+      strip._x = newX;
+      strip.style.transform = `translateX(${newX}px)`;
+    });
 
     /* 클릭 → YouTube or 라이트박스 */
     strip.addEventListener('click', e => {
