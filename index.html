@@ -402,14 +402,19 @@ function parseTxt(txt, folder) {
 
 async function loadProjects() {
   const projects = [];
-  for (let i = 1; i <= 20; i++) {
-    const folder = `projects/p${i}`;
+  let folders;
+  try {
+    const res = await fetch('projects/index.json');
+    folders = await res.json();
+  } catch { return projects; }
+  for (const name of folders) {
+    const folder = `projects/${name}`;
     try {
       const res = await fetch(`${folder}/text.txt`);
-      if (!res.ok) break;
+      if (!res.ok) continue;
       const txt = await res.text();
       projects.push(parseTxt(txt, folder));
-    } catch { break; }
+    } catch { continue; }
   }
   return projects;
 }

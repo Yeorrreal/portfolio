@@ -1,6 +1,6 @@
-titleKo: 프로젝트 7
+titleKo: Motion
 descKo: 
-titleEn: Project 7
+titleEn: Motion
 descEn: 
 layout: img
 images: https://www.youtube.com/watch?v=W0FLvXiSDm4
