@@ -1,6 +1,6 @@
 titleKo: Catalogue of icons- Martyr
 descKo: 서양 종교미술에서 반복적으로 사용된 도상을 모은 도감. 한 인물을 가리키기 위해 반복적으로 사용한 도상과 지물을 트레이싱지에 옮겼다. 반복적인 도상을 원본 회화와 겹치고, 분리하여 볼 수 있다. 
-titleEn: 
-descEn: 
+titleEn: Catalogue of Icons: Martyr
+descEn: A compendium of iconographic types repeatedly used in Western religious art. The attributes and symbols associated with each martyr were traced onto tracing paper, allowing the recurring icons to be overlaid with and separated from their source paintings.
 layout: text img img img img img img img
 images: 대지1.png 대지2.png 대지3.png 대지4.png 대지5.png 대지6.png 대지7.png
