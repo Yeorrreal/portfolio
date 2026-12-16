@@ -1,6 +1,6 @@
 titleKo: Motion
 descKo: 
 titleEn: Motion
-descEn: 
+descEn: A motion design piece.
 layout: text img
 images: https://www.youtube.com/watch?v=W0FLvXiSDm4
