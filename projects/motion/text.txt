@@ -2,5 +2,5 @@ titleKo: Motion
 descKo: 
 titleEn: Motion
 descEn: 
-layout: img
+layout: text img
 images: https://www.youtube.com/watch?v=W0FLvXiSDm4

@@ -2,5 +2,5 @@ titleKo: Behead
 descKo: 
 titleEn: Behead
 descEn: 
-layout: img img img img img
+layout: text img img img img img
 images: https://www.youtube.com/watch?v=67QNfOF6r9o screen1.png screen2.png screen3.png screen4.png
