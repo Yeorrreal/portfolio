@@ -391,7 +391,9 @@ function parseTxt(txt, folder) {
     return m ? m[1].trim() : '';
   };
   const layoutRaw = get('layout').split(/\s+/).map(v => isNaN(v) ? v : 'img');
-  const images = get('images').split(/\s+/).filter(Boolean).map(f => `${folder}/${f}`);
+  const images = get('images').split(/\s+/).filter(Boolean).map(f =>
+    /^https?:\/\//.test(f) ? f : `${folder}/${encodeURIComponent(f)}`
+  );
   return {
     titleKo: get('titleKo'), descKo: get('descKo'),
     titleEn: get('titleEn'), descEn: get('descEn'),
@@ -408,7 +410,7 @@ async function loadProjects() {
     folders = await res.json();
   } catch { return projects; }
   for (const name of folders) {
-    const folder = `projects/${name}`;
+    const folder = `projects/${encodeURIComponent(name)}`;
     try {
       const res = await fetch(`${folder}/text.txt`);
       if (!res.ok) continue;

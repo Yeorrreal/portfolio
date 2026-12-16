@@ -2,5 +2,5 @@ titleKo: Tracing
 descKo: 
 titleEn: Tracing
 descEn: 
-layout: img img
-images: Artboard1.png poster2.png
+layout: img img img img img img
+images: 김여진_tracing대표작.png poster2.png P1049968.JPG 김여진_tracing.JPG 김여진_tracing2.JPG P1049786.MP4

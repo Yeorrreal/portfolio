@@ -2,5 +2,5 @@ titleKo: Eikon
 descKo: 설명을 여기에 입력하세요.
 titleEn: Eikon
 descEn: Description goes here.
-layout: img img img img img img
-images: Artboard4.png envelope.png martyrs_fin06107.jpg Scan27.jpeg Scan29.jpeg pietro.png
+layout: img img img img img img img img img img
+images: Artboard4.png envelope.png martyrs_fin06107.jpg pietro.png P1049618.JPG P1049641.JPG P1049794.JPG P1049814.JPG P1049869.JPG 3.png
