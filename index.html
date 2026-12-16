@@ -445,7 +445,7 @@ const DIV_SVG  = 'assets/divider-h.svg';
 function isVid(src) { return /\.(mp4|mov|webm)$/i.test(src); }
 
 function ytId(src) {
-  const m = src.match(/[?&]v=([^&]+)/);
+  const m = src.match(/[?&]v=([^&]+)/) || src.match(/youtu\.be\/([^?&]+)/);
   return m ? m[1] : null;
 }
 

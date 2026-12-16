@@ -1,6 +1,6 @@
 titleKo: Tracing
-descKo: 
+descKo: 유사한 자세가 시대와 문화에 따라 서로 다른 의미를 획득하는 현상을 탐구합니다. 이미지의 정체성은 어디에서 비롯되며, 하나의 문화가 특정 형상을 온전히 소유할 수 있을까요? 룰렛을 돌려가며 자신만의 크리포로스를 만들어 보세요.
 titleEn: Tracing
 descEn: 
-layout: text img img img img img img
-images: 김여진_tracing대표작.png poster2.png P1049968.JPG 김여진_tracing.JPG 김여진_tracing2.JPG P1049786.MP4
+layout: text img img img img img img img
+images: https://youtu.be/A5UgMcVs5-4 김여진_tracing대표작.png poster2.png P1049968.JPG 김여진_tracing.JPG 김여진_tracing2.JPG P1049786.MP4 yeorreal_A_realistic_straight-on_photograph_of_a_blank_vintag_fd8feb4b-8c2f-4eb4-b5b3-f41dc7403298_3.png
