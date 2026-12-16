@@ -4,4 +4,4 @@ titleEn: Agora Ring
 descEn: A philosophy game reinterpreting the debates of ancient philosophers as bouts in a boxing ring.
 playUrl: https://yeorrreal.github.io/agora-ring/?fbclid=PAdGRleAVGP8VleHRuA2FlbQIxMQBwZG9mAmZkaWQWUQxGYlW9HZCwR2PyyAhA_Ri4hqCMKXNydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp81D_qL4plh4gWyK8_gsDJpJ-Ak6y_-lIRV4OGWDtKHkXtO2XC4ZqwAvwFu1_aem_GL3x7_lrXN9YDuhSFp9zMQ
 layout: text img img img img img img img
-images: img0.jpeg img1.jpg img2.jpg img3.jpg img4.jpg img5.jpg img6.jpg
+images: copy_97C48EEE-4167-4794-BC5C-29983A3AF319.mov img1.jpg img2.jpg img3.jpg img4.jpg img5.jpg img6.jpg
