@@ -3,4 +3,4 @@ descKo: 유사한 자세가 시대와 문화에 따라 서로 다른 의미를 �
 titleEn: Tracing
 descEn: An exploration of how similar postures acquire different meanings across time and culture. Where does the identity of an image originate, and can a single culture truly own a particular form? Spin the roulette to create your own Christophoros.
 layout: text img img img img img img img
-images: 김여진_tracing대표작.png https://youtu.be/A5UgMcVs5-4 김여진_tracing2.JPG P1049968.JPG 김여진_tracing.JPG 김여진_tracing2.JPG P1049786.MP4 yeorreal_A_realistic_straight-on_photograph_of_a_blank_vintag_fd8feb4b-8c2f-4eb4-b5b3-f41dc7403298_3.png
+images: 김여진_tracing대표작.png https://youtu.be/A5UgMcVs5-4 김여진_tracing2.JPG P1049968.JPG 김여진_tracing.JPG P1049786.MP4 yeorreal_A_realistic_straight-on_photograph_of_a_blank_vintag_fd8feb4b-8c2f-4eb4-b5b3-f41dc7403298_3.png
