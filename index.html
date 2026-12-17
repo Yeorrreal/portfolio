@@ -672,15 +672,14 @@ function closeLb() {
   function draw(raw) {
     const e = ease(raw);
     const W = window.innerWidth;
-    // 양쪽에서 vline 위치로 clip-path 수렴
-    const leftClip  = VLINE_LEFT  * e;               // 0 → 306
-    const rightClip = (W - VLINE_RIGHT) * e;         // 0 → W-320
-    img.style.clipPath = `inset(0 ${rightClip.toFixed(1)}px 0 ${leftClip.toFixed(1)}px)`;
-    // 살짝 중앙에서 vline 쪽으로 이동
-    const dx = (VLINE_LEFT + 7 - W / 2) * e * 0.4;
-    img.style.transform = `translateX(${dx.toFixed(1)}px)`;
-    // 마지막 10%에서 페이드아웃
-    img.style.opacity = raw > 0.9 ? String(1 - (raw - 0.9) / 0.1) : '1';
+    // 중앙에서 vline 중심(313px)으로 이동
+    const dx = (VLINE_LEFT + 7 - W / 2) * e;
+    // 가로로 압축 → 거의 1px 선이 됨
+    const sx = Math.max(1 - e * 0.998, 0.002);
+    img.style.transform = `translateX(${dx.toFixed(2)}px) scaleX(${sx.toFixed(4)})`;
+    img.style.transformOrigin = 'center center';
+    // 마지막 15%에서 페이드아웃
+    img.style.opacity = raw > 0.85 ? String(1 - (raw - 0.85) / 0.15) : '1';
   }
 
   function finish() {
