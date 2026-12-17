@@ -688,20 +688,25 @@ function closeLb() {
     ctx.clearRect(0, 0, W, H);
     ctx.beginPath();
 
+    let px = null, py = null;
     for (let i = 0; i < N; i++) {
       const t  = i / N;
-      // 소스 위치 (도형)
       const sx = srcPts[i][0] * scale + offX;
       const sy = srcPts[i][1] * scale + offY;
-      // 타깃 위치 (vline 위)
       const tx = VLINE_X;
       const ty = t * H;
-      // 풀림 비율: t < prog면 이미 풀린 것 (blend=1), t > prog면 아직 도형 (blend=0)
       const blend = Math.max(0, Math.min(1, (prog - t) / FRONT));
 
       const x = sx + (tx - sx) * blend;
       const y = sy + (ty - sy) * blend;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+
+      // 이전 점과 거리가 너무 멀면 선 끊기 (도형 내부 가로지르는 선 방지)
+      if (px === null || Math.hypot(x - px, y - py) > 15) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+      px = x; py = y;
     }
 
     ctx.strokeStyle = '#000';
