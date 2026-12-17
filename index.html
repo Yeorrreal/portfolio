@@ -346,9 +346,33 @@
       cursor: pointer;
     }
 
+    /* ── 랜딩 오버레이 ── */
+    #landing {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      will-change: opacity;
+    }
+    #landing.done { display: none; }
+    #landing-svg {
+      width: min(80vw, 80vh);
+      height: auto;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
   </style>
 </head>
 <body>
+
+<div id="landing">
+  <img id="landing-svg" src="SVG/Artboard 1.svg" alt="">
+</div>
 
 <div id="lightbox">
   <button id="lb-close">close ×</button>
@@ -629,6 +653,35 @@ function closeLb() {
   lbVid.pause();
   lbVid.src = '';
 }
+
+// ── 랜딩 애니메이션 ──
+(function() {
+  const landing = document.getElementById('landing');
+  const svg = document.getElementById('landing-svg');
+  // vline 중심 x: sidebar(306) + vline(14)/2 = 313
+  const VLINE_X = 313;
+  const SCROLL_DIST = window.innerHeight;
+
+  function tick() {
+    const progress = Math.min(window.scrollY / SCROLL_DIST, 1);
+    if (progress >= 1) {
+      landing.classList.add('done');
+      return;
+    }
+    landing.classList.remove('done');
+    landing.style.opacity = 1 - progress;
+    // SVG: 중앙에서 vline 위치로 이동하면서 가늘어짐
+    const fromX = window.innerWidth / 2;
+    const dx = (VLINE_X - fromX) * progress;
+    const sx = 1 - progress * 0.97;
+    const sy = 1 - progress * 0.3;
+    svg.style.transform = `translateX(${dx}px) scaleX(${sx}) scaleY(${sy})`;
+  }
+
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick, { passive: true });
+  tick();
+})();
 </script>
 </body>
 </html>
