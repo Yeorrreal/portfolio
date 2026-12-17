@@ -352,18 +352,12 @@
       inset: 0;
       background: #fff;
       z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      will-change: opacity;
     }
     #landing.done { display: none; }
-    #landing-svg {
-      width: min(80vw, 80vh);
-      height: auto;
-      transform-origin: center center;
-      will-change: transform;
+    #landing-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
   </style>
@@ -371,7 +365,7 @@
 <body>
 
 <div id="landing">
-  <img id="landing-svg" src="SVG/Artboard 1.svg" alt="">
+  <canvas id="landing-canvas"></canvas>
 </div>
 
 <div id="lightbox">
@@ -654,33 +648,113 @@ function closeLb() {
   lbVid.src = '';
 }
 
-// ── 랜딩 애니메이션 ──
-(function() {
-  const landing = document.getElementById('landing');
-  const svg = document.getElementById('landing-svg');
-  // vline 중심 x: sidebar(306) + vline(14)/2 = 313
-  const VLINE_X = 313;
-  const SCROLL_DIST = window.innerHeight;
+// ── 랜딩 path morph 애니메이션 ──
+(async function() {
+  const landingEl = document.getElementById('landing');
+  const canvas = document.getElementById('landing-canvas');
+  const ctx = canvas.getContext('2d');
 
-  function tick() {
-    const progress = Math.min(window.scrollY / SCROLL_DIST, 1);
-    if (progress >= 1) {
-      landing.classList.add('done');
-      return;
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // SVG 로드 → 경로 샘플링
+  const resp = await fetch('SVG/Artboard 1.svg');
+  const svgText = await resp.text();
+  const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+  const srcPath = doc.querySelector('path');
+
+  const tmpSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  tmpSvg.setAttribute('viewBox', '0 0 1920 1080');
+  tmpSvg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;';
+  const tmpPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  tmpPath.setAttribute('d', srcPath.getAttribute('d'));
+  tmpSvg.appendChild(tmpPath);
+  document.body.appendChild(tmpSvg);
+
+  const N = 600;
+  const totalLen = tmpPath.getTotalLength();
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    const p = tmpPath.getPointAtLength(totalLen * i / N);
+    pts.push([p.x, p.y]); // 1920×1080 좌표계
+  }
+  document.body.removeChild(tmpSvg);
+
+  // vline 중심 x: sidebar 306px + vline 14px / 2 = 313px
+  const VLINE_X = 313;
+
+  function draw(prog) {
+    const W = canvas.width, H = canvas.height;
+    // 1920×1080 → viewport fit (letterbox)
+    const scale = Math.min(W / 1920, H / 1080);
+    const offX = (W - 1920 * scale) / 2;
+    const offY = (H - 1080 * scale) / 2;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.beginPath();
+
+    for (let i = 0; i <= N; i++) {
+      // 소스 좌표 (viewport 기준)
+      const sx = pts[i][0] * scale + offX;
+      const sy = pts[i][1] * scale + offY;
+      // 타깃: 세로 직선 (vline 위치, 위→아래 균등 분포)
+      const tx = VLINE_X;
+      const ty = (i / N) * H;
+
+      const x = sx + (tx - sx) * prog;
+      const y = sy + (ty - sy) * prog;
+
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
-    landing.classList.remove('done');
-    landing.style.opacity = 1 - progress;
-    // SVG: 중앙에서 vline 위치로 이동하면서 가늘어짐
-    const fromX = window.innerWidth / 2;
-    const dx = (VLINE_X - fromX) * progress;
-    const sx = 1 - progress * 0.97;
-    const sy = 1 - progress * 0.3;
-    svg.style.transform = `translateX(${dx}px) scaleX(${sx}) scaleY(${sy})`;
+
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 1;
+    ctx.stroke();
   }
 
-  window.addEventListener('scroll', tick, { passive: true });
-  window.addEventListener('resize', tick, { passive: true });
-  tick();
+  // 휠 인터셉트 방식 (페이지 스크롤 없이 애니메이션만 구동)
+  let prog = 0;
+  let done = false;
+
+  function finish() {
+    done = true;
+    landingEl.classList.add('done');
+    window.removeEventListener('wheel', onWheel);
+    window.removeEventListener('touchstart', onTouchStart);
+    window.removeEventListener('touchmove', onTouchMove);
+  }
+
+  function advance(delta) {
+    if (done) return;
+    prog = Math.min(1, prog + delta);
+    draw(prog);
+    if (prog >= 1) finish();
+  }
+
+  function onWheel(e) {
+    e.preventDefault();
+    advance(Math.abs(e.deltaY) / 500);
+  }
+
+  let touchY0 = 0;
+  function onTouchStart(e) { touchY0 = e.touches[0].clientY; }
+  function onTouchMove(e) {
+    e.preventDefault();
+    const dy = touchY0 - e.touches[0].clientY;
+    touchY0 = e.touches[0].clientY;
+    advance(Math.abs(dy) / 300);
+  }
+
+  window.addEventListener('wheel', onWheel, { passive: false });
+  window.addEventListener('touchstart', onTouchStart, { passive: false });
+  window.addEventListener('touchmove', onTouchMove, { passive: false });
+
+  draw(0);
+  window.addEventListener('resize', () => { resize(); draw(prog); });
 })();
 </script>
 </body>
