@@ -24,7 +24,7 @@
     }
     /*
       Sandoll 폰트는 클라우드 활성화 → 시스템 폰트로 직접 참조
-      Sandoll Achim (이름), Sandoll Gothic (프로젝트 텍스트)
+      Sandoll Achim (이름), Sandoll 명조 (프로젝트 텍스트)
     */
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -106,7 +106,7 @@
     .education strong {
       font-family: 'ABC Gaisyr Edu', serif;
       font-weight: 700;
-      word-break: break-word;
+      word-break: keep-all; overflow-wrap: break-word;
     }
 
     /* ═══════════════════════════════
@@ -198,11 +198,11 @@
     }
 
     .proj-ko-block {
-      font-family: 'ABC Gaisyr Edu', 'Sandoll Gothic', 'Apple SD Gothic Neo', sans-serif;
+      font-family: 'ABC Gaisyr Edu', 'Sandoll 명조', 'Apple SD Gothic Neo', sans-serif;
       font-weight: 400;
       font-size: 0;
       letter-spacing: -0.24px;
-      word-break: break-word;
+      word-break: keep-all; overflow-wrap: break-word;
       flex-shrink: 0;
     }
     .proj-title-ko {
@@ -230,7 +230,7 @@
       font-weight: 400;
       font-size: 0;
       letter-spacing: -0.24px;
-      word-break: break-word;
+      word-break: keep-all; overflow-wrap: break-word;
       flex: 1 0 1px;
       min-height: 1px;
     }
