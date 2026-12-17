@@ -357,20 +357,14 @@
       justify-content: center;
     }
     #landing.done { display: none; }
-    #landing-img {
-      width: 100vw;
-      height: 100vh;
-      object-fit: contain;
-      object-position: center;
-      transition: none;
-    }
+    #landing-canvas { display: block; }
 
   </style>
 </head>
 <body>
 
 <div id="landing">
-  <img id="landing-img" src="SVG/Artboard 1.svg" alt="">
+  <canvas id="landing-canvas"></canvas>
 </div>
 
 <div id="lightbox">
@@ -653,34 +647,64 @@ function closeLb() {
   lbVid.src = '';
 }
 
-// ── 랜딩 애니메이션: SVG → vline 수렴 ──
-(function() {
+// ── 랜딩: 실타래 풀림 애니메이션 ──
+(async function() {
   const landingEl = document.getElementById('landing');
-  const img = document.getElementById('landing-img');
-  // vline: sidebar 306px + 14px 너비 → 중심 313px, 오른쪽 끝 320px
-  const VLINE_LEFT = 306;
-  const VLINE_RIGHT = 320;
+  const canvas   = document.getElementById('landing-canvas');
+  const ctx      = canvas.getContext('2d');
 
-  let prog = 0;
-  let done = false;
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
 
-  function ease(t) {
-    // ease-in-out cubic
-    return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  // SVG 로드 → 각 경로의 시작점(M 명령) 추출
+  const resp    = await fetch('SVG/Artboard 1.svg');
+  const svgText = await resp.text();
+  const doc     = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+  const srcPts  = [];
+  doc.querySelectorAll('path').forEach(p => {
+    const m = (p.getAttribute('d') || '').match(/^M\s*([-\d.]+)[,\s]([-\d.]+)/);
+    if (m) srcPts.push([parseFloat(m[1]), parseFloat(m[2])]);
+  });
+  const N = srcPts.length; // ~1120
+
+  // vline 중심 x (sidebar 306 + vline 14/2)
+  const VLINE_X = 313;
+  // 풀림 전선(front) 너비: 작을수록 선명하게 끊김, 클수록 부드럽게 흘러감
+  const FRONT = 0.07;
+
+  function draw(prog) {
+    const W = canvas.width, H = canvas.height;
+    // 1920×1080 → viewport
+    const scale = Math.min(W / 1920, H / 1080);
+    const offX  = (W - 1920 * scale) / 2;
+    const offY  = (H - 1080 * scale) / 2;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.beginPath();
+
+    for (let i = 0; i < N; i++) {
+      const t  = i / N;
+      // 소스 위치 (도형)
+      const sx = srcPts[i][0] * scale + offX;
+      const sy = srcPts[i][1] * scale + offY;
+      // 타깃 위치 (vline 위)
+      const tx = VLINE_X;
+      const ty = t * H;
+      // 풀림 비율: t < prog면 이미 풀린 것 (blend=1), t > prog면 아직 도형 (blend=0)
+      const blend = Math.max(0, Math.min(1, (prog - t) / FRONT));
+
+      const x = sx + (tx - sx) * blend;
+      const y = sy + (ty - sy) * blend;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth   = 0.8;
+    ctx.stroke();
   }
 
-  function draw(raw) {
-    const e = ease(raw);
-    const W = window.innerWidth;
-    // 중앙에서 vline 중심(313px)으로 이동
-    const dx = (VLINE_LEFT + 7 - W / 2) * e;
-    // 가로로 압축 → 거의 1px 선이 됨
-    const sx = Math.max(1 - e * 0.998, 0.002);
-    img.style.transform = `translateX(${dx.toFixed(2)}px) scaleX(${sx.toFixed(4)})`;
-    img.style.transformOrigin = 'center center';
-    // 마지막 15%에서 페이드아웃
-    img.style.opacity = raw > 0.85 ? String(1 - (raw - 0.85) / 0.15) : '1';
-  }
+  let prog = 0, done = false;
 
   function finish() {
     done = true;
@@ -697,24 +721,19 @@ function closeLb() {
     if (prog >= 1) finish();
   }
 
-  function onWheel(e) {
-    e.preventDefault();
-    advance(Math.abs(e.deltaY) / 400);
-  }
-
-  let touchY0 = 0;
-  function onTouchStart(e) { touchY0 = e.touches[0].clientY; }
+  function onWheel(e) { e.preventDefault(); advance(Math.abs(e.deltaY) / 500); }
+  let ty0 = 0;
+  function onTouchStart(e) { ty0 = e.touches[0].clientY; }
   function onTouchMove(e) {
     e.preventDefault();
-    const dy = touchY0 - e.touches[0].clientY;
-    touchY0 = e.touches[0].clientY;
-    advance(Math.abs(dy) / 250);
+    advance(Math.abs(ty0 - e.touches[0].clientY) / 300);
+    ty0 = e.touches[0].clientY;
   }
 
   window.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('touchstart', onTouchStart, { passive: false });
   window.addEventListener('touchmove', onTouchMove, { passive: false });
-
+  window.addEventListener('resize', () => { resize(); draw(prog); });
   draw(0);
 })();
 </script>
