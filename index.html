@@ -352,12 +352,17 @@
       inset: 0;
       background: #fff;
       z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     #landing.done { display: none; }
-    #landing-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
+    #landing-img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      object-position: center;
+      transition: none;
     }
 
   </style>
@@ -365,7 +370,7 @@
 <body>
 
 <div id="landing">
-  <canvas id="landing-canvas"></canvas>
+  <img id="landing-img" src="SVG/Artboard 1.svg" alt="">
 </div>
 
 <div id="lightbox">
@@ -648,77 +653,35 @@ function closeLb() {
   lbVid.src = '';
 }
 
-// ── 랜딩 path morph 애니메이션 ──
-(async function() {
+// ── 랜딩 애니메이션: SVG → vline 수렴 ──
+(function() {
   const landingEl = document.getElementById('landing');
-  const canvas = document.getElementById('landing-canvas');
-  const ctx = canvas.getContext('2d');
+  const img = document.getElementById('landing-img');
+  // vline: sidebar 306px + 14px 너비 → 중심 313px, 오른쪽 끝 320px
+  const VLINE_LEFT = 306;
+  const VLINE_RIGHT = 320;
 
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  // SVG 로드 → 경로 샘플링
-  const resp = await fetch('SVG/Artboard 1.svg');
-  const svgText = await resp.text();
-  const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
-  const srcPath = doc.querySelector('path');
-
-  const tmpSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  tmpSvg.setAttribute('viewBox', '0 0 1920 1080');
-  tmpSvg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;';
-  const tmpPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  tmpPath.setAttribute('d', srcPath.getAttribute('d'));
-  tmpSvg.appendChild(tmpPath);
-  document.body.appendChild(tmpSvg);
-
-  const N = 600;
-  const totalLen = tmpPath.getTotalLength();
-  const pts = [];
-  for (let i = 0; i <= N; i++) {
-    const p = tmpPath.getPointAtLength(totalLen * i / N);
-    pts.push([p.x, p.y]); // 1920×1080 좌표계
-  }
-  document.body.removeChild(tmpSvg);
-
-  // vline 중심 x: sidebar 306px + vline 14px / 2 = 313px
-  const VLINE_X = 313;
-
-  function draw(prog) {
-    const W = canvas.width, H = canvas.height;
-    // 1920×1080 → viewport fit (letterbox)
-    const scale = Math.min(W / 1920, H / 1080);
-    const offX = (W - 1920 * scale) / 2;
-    const offY = (H - 1080 * scale) / 2;
-
-    ctx.clearRect(0, 0, W, H);
-    ctx.beginPath();
-
-    for (let i = 0; i <= N; i++) {
-      // 소스 좌표 (viewport 기준)
-      const sx = pts[i][0] * scale + offX;
-      const sy = pts[i][1] * scale + offY;
-      // 타깃: 세로 직선 (vline 위치, 위→아래 균등 분포)
-      const tx = VLINE_X;
-      const ty = (i / N) * H;
-
-      const x = sx + (tx - sx) * prog;
-      const y = sy + (ty - sy) * prog;
-
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-
-    ctx.strokeStyle = '#000';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  // 휠 인터셉트 방식 (페이지 스크롤 없이 애니메이션만 구동)
   let prog = 0;
   let done = false;
+
+  function ease(t) {
+    // ease-in-out cubic
+    return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  }
+
+  function draw(raw) {
+    const e = ease(raw);
+    const W = window.innerWidth;
+    // 양쪽에서 vline 위치로 clip-path 수렴
+    const leftClip  = VLINE_LEFT  * e;               // 0 → 306
+    const rightClip = (W - VLINE_RIGHT) * e;         // 0 → W-320
+    img.style.clipPath = `inset(0 ${rightClip.toFixed(1)}px 0 ${leftClip.toFixed(1)}px)`;
+    // 살짝 중앙에서 vline 쪽으로 이동
+    const dx = (VLINE_LEFT + 7 - W / 2) * e * 0.4;
+    img.style.transform = `translateX(${dx.toFixed(1)}px)`;
+    // 마지막 10%에서 페이드아웃
+    img.style.opacity = raw > 0.9 ? String(1 - (raw - 0.9) / 0.1) : '1';
+  }
 
   function finish() {
     done = true;
@@ -737,7 +700,7 @@ function closeLb() {
 
   function onWheel(e) {
     e.preventDefault();
-    advance(Math.abs(e.deltaY) / 500);
+    advance(Math.abs(e.deltaY) / 400);
   }
 
   let touchY0 = 0;
@@ -746,7 +709,7 @@ function closeLb() {
     e.preventDefault();
     const dy = touchY0 - e.touches[0].clientY;
     touchY0 = e.touches[0].clientY;
-    advance(Math.abs(dy) / 300);
+    advance(Math.abs(dy) / 250);
   }
 
   window.addEventListener('wheel', onWheel, { passive: false });
@@ -754,7 +717,6 @@ function closeLb() {
   window.addEventListener('touchmove', onTouchMove, { passive: false });
 
   draw(0);
-  window.addEventListener('resize', () => { resize(); draw(prog); });
 })();
 </script>
 </body>
