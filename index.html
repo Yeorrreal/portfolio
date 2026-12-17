@@ -666,9 +666,12 @@ function closeLb() {
     const m = (p.getAttribute('d') || '').match(/^M\s*([-\d.]+)[,\s]([-\d.]+)/);
     if (m) srcPts.push([parseFloat(m[1]), parseFloat(m[2])]);
   });
-  // y 좌표 순 정렬 → 위에서 아래로 풀림
-  srcPts.sort((a, b) => a[1] - b[1]);
-  const N = srcPts.length; // ~1120
+  // 가장 위쪽 점부터 시작하도록 회전 (경로 순서는 그대로 유지)
+  let topIdx = 0;
+  srcPts.forEach((p, i) => { if (p[1] < srcPts[topIdx][1]) topIdx = i; });
+  const rotated = [...srcPts.slice(topIdx), ...srcPts.slice(0, topIdx)];
+  srcPts.length = 0; rotated.forEach(p => srcPts.push(p));
+  const N = srcPts.length;
 
   // vline 중심 x (sidebar 306 + vline 14/2)
   const VLINE_X = 313;
