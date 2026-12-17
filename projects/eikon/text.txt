@@ -2,5 +2,5 @@ titleKo: Eikon
 descKo: Eikon은 유럽 중세 미술의 도상학을 현대의 시각 언어로 번역하는 브랜드입니다. 한때 누구나 읽을 수 있는 기호였지만 오늘날에는 낯설어진 성인들의 도상과 상징을 수집하고, 그 안에 담긴 이야기와 의미를 새롭게 해석합니다. 
 titleEn: Eikon
 descEn: Eikon is a brand that translates the iconography of European medieval art into contemporary visual language. It collects the symbols and attributes of saints—once universally legible signs, now unfamiliar—and reinterprets the stories and meanings within them.
-layout: text img img img img img img img img img
-images: 1.png 2.JPG 3.JPG 4.png 5.png 6.JPG 7.png 8.JPG 9.JPG
+layout: text img img img img img img img img img img
+images: 컴포지션 1_1.gif 1.png 2.JPG 3.JPG 4.png 5.png 6.JPG 7.png 8.JPG 9.JPG
