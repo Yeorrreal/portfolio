@@ -666,6 +666,8 @@ function closeLb() {
     const m = (p.getAttribute('d') || '').match(/^M\s*([-\d.]+)[,\s]([-\d.]+)/);
     if (m) srcPts.push([parseFloat(m[1]), parseFloat(m[2])]);
   });
+  // y 좌표 순 정렬 → 위에서 아래로 풀림
+  srcPts.sort((a, b) => a[1] - b[1]);
   const N = srcPts.length; // ~1120
 
   // vline 중심 x (sidebar 306 + vline 14/2)
