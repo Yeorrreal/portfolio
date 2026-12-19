@@ -382,7 +382,10 @@
       .img-slot, .img-slot img, .img-slot video { height: 70vw; }
       .row-arrow { display: none; }
       .proj-text { width: 100%; height: auto; margin: 16px 0 10px; }
+      .proj-text { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 10px; align-content: start; align-items: start; }
+      .proj-tag { display: none; }
       .proj-en-block { flex: none; }
+      .proj-play-btn { grid-column: 2; justify-self: start; }
     }
   </style>
 </head>
