@@ -470,7 +470,7 @@
 
 function parseTxt(txt, folder) {
   const get = key => {
-    const m = txt.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
+    const m = txt.match(new RegExp(`^${key}:[ \\t]*(.*)$`, 'm'));
     return m ? m[1].trim() : '';
   };
   const layoutRaw = get('layout').split(/\s+/).map(v => isNaN(v) ? v : 'img');
@@ -549,8 +549,8 @@ function buildRow(p) {
           </div>
           <img class="proj-tag" src="${TAG_SVG}" alt="">
           <div class="proj-en-block">
-            <span class="proj-title-en">${p.titleEn}</span>
-            <span class="proj-desc-en">${p.descEn}</span>
+            <span class="proj-title-en"${/[가-힣]/.test(p.titleKo) ? '' : ' style="visibility:hidden" aria-hidden="true"'}>${p.titleEn}</span>
+            <span class="proj-desc-en">${p.descKo ? p.descEn : ''}</span>
           </div>
           ${p.playUrl ? `<a class="proj-play-btn" href="${p.playUrl}" target="_blank" rel="noopener">▶ Play</a>` : ''}
         </div>`;
