@@ -519,22 +519,27 @@
      images: img1.png img2.png img3.png img4.png img5.png img6.png
 */
 
-function parseTxt(txt, folder) {
+function parseTxt(txt, folder, name, web) {
   const get = key => {
     const m = txt.match(new RegExp(`^${key}:[ \\t]*(.*)$`, 'm'));
     return m ? m[1].trim() : '';
   };
   const layoutRaw = get('layout').split(/\s+/).map(v => isNaN(v) ? v : 'img');
-  const images = get('images').split(/\s+/).filter(Boolean).map(f =>
-    /^https?:\/\//.test(f) ? f : `${folder}/${encodeURIComponent(f)}`
-  );
+  // web/manifest.json 에 웹용 사본이 있으면 그것을, 없으면 원본을 사용
+  const pick = (f, kind) => {
+    if (/^https?:\/\//.test(f)) return f;
+    const path = (web[`projects/${name}/${f}`] || {})[kind];
+    return path ? encodeURI(path) : `${folder}/${encodeURIComponent(f)}`;
+  };
+  const files = get('images').split(/\s+/).filter(Boolean);
+  const images = files.map(f => pick(f, 'web'));
   return {
     titleKo: get('titleKo'), descKo: get('descKo'),
     titleEn: get('titleEn'), descEn: get('descEn'),
     playUrl: get('playUrl'),
     layout: layoutRaw, images,
     // text.txt에 thumb: 파일명 이 있으면 그 이미지를, 없으면 첫 이미지를 썸네일로
-    thumb: get('thumb') ? `${folder}/${encodeURIComponent(get('thumb'))}` : images[0]
+    thumb: files.length ? pick(get('thumb') || files[0], 'thumb') : ''
   };
 }
 
@@ -545,13 +550,14 @@ async function loadProjects() {
     const res = await fetch('projects/index.json');
     folders = await res.json();
   } catch { return projects; }
+  const web = await fetch('web/manifest.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
   for (const name of folders) {
     const folder = `projects/${encodeURIComponent(name)}`;
     try {
       const res = await fetch(`${folder}/text.txt`);
       if (!res.ok) continue;
       const txt = await res.text();
-      projects.push(parseTxt(txt, folder));
+      projects.push(parseTxt(txt, folder, name, web));
     } catch { continue; }
   }
   return projects;
@@ -581,11 +587,11 @@ function slot(src) {
   }
   if (isVid(src)) {
     return `<div class="img-slot" data-src="${src}">` +
-      `<video src="${src}" muted loop playsinline preload="metadata"></video>` +
+      `<video src="${src}" muted loop playsinline preload="metadata"${/\.gif\.mp4$/.test(src) ? ' autoplay' : ''}></video>` +
       `</div>`;
   }
   return `<div class="img-slot" data-src="${src}">` +
-    `<img src="${src}" alt="" draggable="false">` +
+    `<img src="${src}" alt="" draggable="false" loading="lazy" decoding="async">` +
     `</div>`;
 }
 
@@ -611,7 +617,7 @@ function buildRow(p) {
     if (item === 'grid') {
       const cells = [0,1,2,3].map(() => {
         const src = p.images[imgIdx++] || '';
-        return `<div class="img-slot"${src?` data-src="${src}"`:''}>${src?`<img src="${src}" alt="" draggable="false">`:`<div class="img-ph"></div>`}</div>`;
+        return `<div class="img-slot"${src?` data-src="${src}"`:''}>${src?`<img src="${src}" alt="" draggable="false" loading="lazy" decoding="async">`:`<div class="img-ph"></div>`}</div>`;
       }).join('');
       return `<div class="img-grid">${cells}</div>`;
     }
@@ -760,6 +766,7 @@ function openLb(src) {
     lbImg.style.display = 'none';
     lbVid.style.display = 'block';
     lbVid.src = src;
+    lbVid.loop = /\.gif\.mp4$/.test(src);
     lbVid.play();
   } else {
     lbVid.style.display = 'none';
