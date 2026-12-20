@@ -416,12 +416,21 @@
     }
 
 
+
+    /* ── 프로젝트 썸네일: 같은 높이, 원본 비율, 왼쪽 정렬 ── */
+    .sidebar { max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: none; }
+    .sidebar > * { flex-shrink: 0; }
+    .thumbs { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px; width: 100%; margin-top: 16px; }
+    .thumb { display: block; height: 62px; border: 0; padding: 0; background: none; cursor: pointer; }
+    .thumb img, .thumb video { display: block; height: 62px; width: auto; max-width: 100%; pointer-events: none; }
+    .row, .proj-text { scroll-margin-top: 40px; }
+
     /* ═══════════════════════════════
        모바일 (≤768px): 세로 스택 + 네이티브 가로 스와이프
     ═══════════════════════════════ */
     @media (max-width: 768px) {
       .page { flex-direction: column; padding: 24px 16px 48px; gap: 16px; }
-      .sidebar { position: static; width: 100%; }
+      .sidebar { position: static; width: 100%; max-height: none; overflow: visible; }
       .vline {
         position: static; width: 100%; height: 1px; align-self: stretch;
         background: none; border-top: 1px dashed #000;
@@ -485,6 +494,7 @@
     <div class="education">
       <p><a href="https://app.notion.com/p/yeorrreal/20e58c5cb74a80b495acd48b8bdfac22?source=copy_link" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Inspiration</a></p>
     </div>
+    <nav class="thumbs" id="thumbs" aria-label="프로젝트 목록"></nav>
   </aside>
 
   <!-- ── 세로 장식선 ── -->
@@ -634,7 +644,31 @@ loadProjects().then(projects => {
     });
   }
   setupDrag();
+  buildThumbs(projects);
 });
+
+function buildThumbs(projects) {
+  const box = document.getElementById('thumbs');
+  const rows = [...document.querySelectorAll('.row')];
+  const mobile = window.matchMedia('(max-width: 768px)').matches;
+  projects.forEach((p, i) => {
+    const src = p.images[0];
+    if (!src) return;
+    // 모바일에서는 텍스트가 행 바로 앞으로 옮겨져 있음
+    const target = mobile ? rows[i].previousElementSibling : rows[i];
+    const yt = ytId(src);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'thumb';
+    b.title = p.titleKo;
+    b.setAttribute('aria-label', p.titleKo);
+    b.innerHTML = isVid(src)
+      ? `<video src="${src}#t=0.1" muted playsinline preload="metadata"></video>`
+      : `<img src="${yt ? `https://img.youtube.com/vi/${yt}/mqdefault.jpg` : src}" alt="">`;
+    b.addEventListener('click', () => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    box.appendChild(b);
+  });
+}
 
 /* ═══ 드래그 스크롤 ═══ */
 function setupDrag() {
