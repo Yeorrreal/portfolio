@@ -372,12 +372,12 @@
       z-index: 1000;
       background: #fff;
       touch-action: none;
-      transition: opacity 0.22s ease, visibility 0.22s;
+      transition: transform 0.28s cubic-bezier(0.7, 0, 0.2, 1), visibility 0.28s;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    #landing.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+    #landing.gone { transform: translateY(-100%); visibility: hidden; pointer-events: none; }
     #card {
       width: min(54vw, 432px, 72vh);
       aspect-ratio: 932 / 614;
@@ -743,32 +743,51 @@ function closeLb() {
   const card = document.getElementById('card');
   card.addEventListener('click', () => card.classList.toggle('flipped'));
 
-  // 아래로 스크롤하는 순간 명함을 페이드아웃하고 포트폴리오 맨 위를 보여줌
+  // 아래로 스크롤하면 명함이 위로 쓸려 올라가고, 맨 위에서 더 올리면 다시 내려옴
   const landing = document.getElementById('landing');
   history.scrollRestoration = 'manual';
-  let gone = false, lastWheel = 0, touchY = 0;
-  const leave = () => { gone = true; landing.classList.add('gone'); };
+  let gone = false, locked = false, lastWheel = 0, touchY = 0, touchAtTop = false;
 
-  window.addEventListener('wheel', e => {
-    // 트랙패드 관성이 끝날 때까지는 본문이 같이 밀리지 않게 막음
-    const inertia = gone && e.timeStamp - lastWheel < 150;
-    if (!gone && e.deltaY > 0) leave();
-    else if (gone && !inertia) return;
-    e.preventDefault();
-    e.stopPropagation();
-    lastWheel = e.timeStamp;
+  const show = card_out => {
+    gone = card_out;
+    landing.classList.toggle('gone', gone);
+    if (!gone) card.classList.remove('flipped');
+  };
+  const atTop = () => window.scrollY <= 0;
+  const lightboxOpen = () => document.getElementById('lightbox').classList.contains('open');
+
+  window.addEventListener('wheel', ev => {
+    // 한 번의 쓸기(트랙패드 관성 포함)로는 화면이 한 번만 바뀜
+    const sameGesture = ev.timeStamp - lastWheel < 180;
+    lastWheel = ev.timeStamp;
+    if (!sameGesture) locked = false;
+    const vertical = Math.abs(ev.deltaY) > Math.abs(ev.deltaX);
+    if (!locked && !lightboxOpen() && vertical) {
+      if (!gone && ev.deltaY > 0) { show(true); locked = true; }
+      else if (gone && ev.deltaY < 0 && atTop() && !sameGesture) { show(false); locked = true; }
+    }
+    if (locked || !gone) { ev.preventDefault(); ev.stopPropagation(); }
   }, { passive: false, capture: true });
 
-  landing.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
-  landing.addEventListener('touchmove', e => {
-    e.preventDefault();
-    if (touchY - e.touches[0].clientY > 10) leave();
-  }, { passive: false });
+  window.addEventListener('touchstart', ev => {
+    touchY = ev.touches[0].clientY;
+    touchAtTop = atTop();
+  }, { passive: true });
+  landing.addEventListener('touchmove', ev => ev.preventDefault(), { passive: false });
+  window.addEventListener('touchend', ev => {
+    const dy = ev.changedTouches[0].clientY - touchY;
+    if (lightboxOpen()) return;
+    if (!gone && dy < -30) show(true);
+    else if (gone && dy > 70 && touchAtTop && atTop()) show(false);
+  }, { passive: true });
 
-  window.addEventListener('keydown', e => {
-    if (!gone && ['ArrowDown', 'PageDown', ' '].includes(e.key) && !(e.key === ' ' && e.target === card)) {
-      e.preventDefault();
-      leave();
+  window.addEventListener('keydown', ev => {
+    if (!gone && ['ArrowDown', 'PageDown', ' '].includes(ev.key) && !(ev.key === ' ' && ev.target === card)) {
+      ev.preventDefault();
+      show(true);
+    } else if (gone && atTop() && !lightboxOpen() && ['ArrowUp', 'PageUp'].includes(ev.key)) {
+      ev.preventDefault();
+      show(false);
     }
   });
 })();
