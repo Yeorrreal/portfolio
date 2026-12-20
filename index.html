@@ -532,7 +532,9 @@ function parseTxt(txt, folder) {
     titleKo: get('titleKo'), descKo: get('descKo'),
     titleEn: get('titleEn'), descEn: get('descEn'),
     playUrl: get('playUrl'),
-    layout: layoutRaw, images
+    layout: layoutRaw, images,
+    // text.txt에 thumb: 파일명 이 있으면 그 이미지를, 없으면 첫 이미지를 썸네일로
+    thumb: get('thumb') ? `${folder}/${encodeURIComponent(get('thumb'))}` : images[0]
   };
 }
 
@@ -652,7 +654,7 @@ function buildThumbs(projects) {
   const rows = [...document.querySelectorAll('.row')];
   const mobile = window.matchMedia('(max-width: 768px)').matches;
   projects.forEach((p, i) => {
-    const src = p.images[0];
+    const src = p.thumb;
     if (!src) return;
     // 모바일에서는 텍스트가 행 바로 앞으로 옮겨져 있음
     const target = mobile ? rows[i].previousElementSibling : rows[i];

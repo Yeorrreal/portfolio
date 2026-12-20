@@ -4,3 +4,4 @@ titleEn: Press with Word
 descEn: A comparative study of two diaries — one written as an elementary school student over ten years ago, and another kept from high school through early adulthood. The project revisits and reorders writings that once distilled experience and thought into language.
 layout: text img img img img img img img
 images: 아카이빙7.jpg 아카이빙9.jpg 아카이빙10.jpg 아카이빙11.jpg 아카이빙12.jpg IMG_8619.jpg IMG_8621.jpg
+thumb: IMG_8619.jpg
