@@ -51,7 +51,7 @@
     /* ── 페이지 래퍼 ── */
     .page {
       display: flex;
-      width: 100vw;
+      width: 100%;
       padding: 40px 0 80px 26px;
       gap: 19px;
       position: relative;
@@ -365,25 +365,54 @@
       cursor: pointer;
     }
 
-    /* ── 랜딩 오버레이 ── */
+    /* ── 첫 화면: 명함 ── */
     #landing {
-      position: fixed;
-      inset: 0;
-      background: #fff;
-      z-index: 1000;
+      height: 100vh;
+      height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    #landing.done { display: none; }
-    #landing-canvas { display: block; }
+    #card {
+      width: min(90vw, 720px, 120vh);
+      aspect-ratio: 932 / 614;
+      perspective: 1600px;
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      animation: card-in 0.9s ease both;
+    }
+    .card-inner {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s ease;
+    }
+    #card.flipped .card-inner { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+    }
+    .card-face.back { transform: rotateY(180deg); }
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
 
 
     /* ═══════════════════════════════
        모바일 (≤768px): 세로 스택 + 네이티브 가로 스와이프
     ═══════════════════════════════ */
     @media (max-width: 768px) {
-      #landing { display: none; }
       .page { flex-direction: column; padding: 24px 16px 48px; gap: 16px; }
       .sidebar { position: static; width: 100%; }
       .vline {
@@ -410,7 +439,12 @@
 <body>
 
 <div id="landing">
-  <canvas id="landing-canvas"></canvas>
+  <button id="card" type="button" aria-label="명함 뒤집기">
+    <span class="card-inner">
+      <img class="card-face front" src="card/front.png" alt="김여진 Kim Yeo Jin, 그래픽 디자이너 Graphic Designer" draggable="false">
+      <img class="card-face back" src="card/back.png" alt="Graphic, Editorial, Branding, Illustration, Motion, Web, Vibe Coding" draggable="false">
+    </span>
+  </button>
 </div>
 
 <div id="lightbox">
@@ -699,105 +733,10 @@ function closeLb() {
   lbVid.src = '';
 }
 
-// ── 랜딩: 실타래 풀림 애니메이션 ──
-(async function() {
-  const landingEl = document.getElementById('landing');
-  if (window.matchMedia('(max-width: 768px)').matches) { landingEl.classList.add('done'); return; }
-  const canvas   = document.getElementById('landing-canvas');
-  const ctx      = canvas.getContext('2d');
 
-  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-  resize();
-  window.addEventListener('resize', resize);
-
-  // SVG 로드 → 각 경로의 시작점(M 명령) 추출
-  const resp    = await fetch('SVG/Artboard 1.svg');
-  const svgText = await resp.text();
-  const doc     = new DOMParser().parseFromString(svgText, 'image/svg+xml');
-  const srcPts  = [];
-  doc.querySelectorAll('path').forEach(p => {
-    const m = (p.getAttribute('d') || '').match(/^M\s*([-\d.]+)[,\s]([-\d.]+)/);
-    if (m) srcPts.push([parseFloat(m[1]), parseFloat(m[2])]);
-  });
-  // 가장 위쪽 점부터 시작하도록 회전 (경로 순서는 그대로 유지)
-  let topIdx = 0;
-  srcPts.forEach((p, i) => { if (p[1] < srcPts[topIdx][1]) topIdx = i; });
-  const rotated = [...srcPts.slice(topIdx), ...srcPts.slice(0, topIdx)];
-  srcPts.length = 0; rotated.forEach(p => srcPts.push(p));
-  const N = srcPts.length;
-
-  // vline 중심 x (sidebar 306 + vline 14/2)
-  const VLINE_X = 313;
-  // 풀림 전선(front) 너비: 작을수록 선명하게 끊김, 클수록 부드럽게 흘러감
-  const FRONT = 0.07;
-
-  function draw(prog) {
-    const W = canvas.width, H = canvas.height;
-    // 1920×1080 → viewport
-    const scale = Math.min(W / 1920, H / 1080);
-    const offX  = (W - 1920 * scale) / 2;
-    const offY  = (H - 1080 * scale) / 2;
-
-    ctx.clearRect(0, 0, W, H);
-    ctx.beginPath();
-
-    let px = null, py = null;
-    for (let i = 0; i < N; i++) {
-      const t  = i / N;
-      const sx = srcPts[i][0] * scale + offX;
-      const sy = srcPts[i][1] * scale + offY;
-      const tx = VLINE_X;
-      const ty = t * H;
-      const blend = Math.max(0, Math.min(1, (prog - t) / FRONT));
-
-      const x = sx + (tx - sx) * blend;
-      const y = sy + (ty - sy) * blend;
-
-      // 이전 점과 거리가 너무 멀면 선 끊기 (도형 내부 가로지르는 선 방지)
-      if (px === null || Math.hypot(x - px, y - py) > 15) {
-        ctx.moveTo(x, y);
-      } else {
-        ctx.lineTo(x, y);
-      }
-      px = x; py = y;
-    }
-
-    ctx.strokeStyle = '#000';
-    ctx.lineWidth   = 0.8;
-    ctx.stroke();
-  }
-
-  let prog = 0, done = false;
-
-  function finish() {
-    done = true;
-    landingEl.classList.add('done');
-    window.removeEventListener('wheel', onWheel);
-    window.removeEventListener('touchstart', onTouchStart);
-    window.removeEventListener('touchmove', onTouchMove);
-  }
-
-  function advance(delta) {
-    if (done) return;
-    prog = Math.min(1, prog + delta);
-    draw(prog);
-    if (prog >= 1) finish();
-  }
-
-  function onWheel(e) { e.preventDefault(); advance(Math.abs(e.deltaY) / 500); }
-  let ty0 = 0;
-  function onTouchStart(e) { ty0 = e.touches[0].clientY; }
-  function onTouchMove(e) {
-    e.preventDefault();
-    advance(Math.abs(ty0 - e.touches[0].clientY) / 300);
-    ty0 = e.touches[0].clientY;
-  }
-
-  window.addEventListener('wheel', onWheel, { passive: false });
-  window.addEventListener('touchstart', onTouchStart, { passive: false });
-  window.addEventListener('touchmove', onTouchMove, { passive: false });
-  window.addEventListener('resize', () => { resize(); draw(prog); });
-  draw(0);
+(function() {
+  const card = document.getElementById('card');
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
 })();
 </script>
 </body>
