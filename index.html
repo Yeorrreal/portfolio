@@ -367,12 +367,17 @@
 
     /* ── 첫 화면: 명함 ── */
     #landing {
-      height: 100vh;
-      height: 100svh;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #fff;
+      touch-action: none;
+      transition: opacity 0.22s ease, visibility 0.22s;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    #landing.gone { opacity: 0; visibility: hidden; pointer-events: none; }
     #card {
       width: min(54vw, 432px, 72vh);
       aspect-ratio: 932 / 614;
@@ -737,6 +742,35 @@ function closeLb() {
 (function() {
   const card = document.getElementById('card');
   card.addEventListener('click', () => card.classList.toggle('flipped'));
+
+  // 아래로 스크롤하는 순간 명함을 페이드아웃하고 포트폴리오 맨 위를 보여줌
+  const landing = document.getElementById('landing');
+  history.scrollRestoration = 'manual';
+  let gone = false, lastWheel = 0, touchY = 0;
+  const leave = () => { gone = true; landing.classList.add('gone'); };
+
+  window.addEventListener('wheel', e => {
+    // 트랙패드 관성이 끝날 때까지는 본문이 같이 밀리지 않게 막음
+    const inertia = gone && e.timeStamp - lastWheel < 150;
+    if (!gone && e.deltaY > 0) leave();
+    else if (gone && !inertia) return;
+    e.preventDefault();
+    e.stopPropagation();
+    lastWheel = e.timeStamp;
+  }, { passive: false, capture: true });
+
+  landing.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+  landing.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (touchY - e.touches[0].clientY > 10) leave();
+  }, { passive: false });
+
+  window.addEventListener('keydown', e => {
+    if (!gone && ['ArrowDown', 'PageDown', ' '].includes(e.key) && !(e.key === ' ' && e.target === card)) {
+      e.preventDefault();
+      leave();
+    }
+  });
 })();
 </script>
 </body>
