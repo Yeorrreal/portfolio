@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com https://img.youtube.com; media-src blob: https://raw.githubusercontent.com; connect-src https://api.github.com https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'">
+<title>관리자</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<section id="login" hidden>
+  <h1>관리자</h1>
+  <form id="login-form">
+    <label for="token">GitHub 토큰</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+    <label class="check"><input id="remember" type="checkbox"> 이 기기에서 기억하기</label>
+    <button class="primary">들어가기</button>
+    <p id="login-msg" role="alert"></p>
+  </form>
+</section>
+<div id="app" hidden>
+  <header>
+    <a href="../" target="_blank" rel="noopener">사이트 보기</a>
+    <span id="status" role="status"></span>
+    <button id="logout">로그아웃</button>
+    <button id="save" class="primary" disabled>저장</button>
+  </header>
+  <main>
+    <nav>
+      <button id="new">+ 새 프로젝트</button>
+      <ol id="list"></ol>
+      <details id="hidden-box"><summary>내린 프로젝트</summary><ul id="hidden-list"></ul></details>
+    </nav>
+    <section id="editor"></section>
+  </main>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
