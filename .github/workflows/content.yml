@@ -1,0 +1,39 @@
+name: 웹용 사본과 영어 번역
+on:
+  push:
+    branches: [main]
+    paths: ['projects/**', 'tools/**', '.github/workflows/content.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: content
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet pillow 'anthropic>=1,<2'
+      - run: python3 tools/optimize.py
+      - name: 영어 번역
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 tools/translate.py
+      - name: 커밋하고 사이트 다시 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add web projects
+          git diff --cached --quiet && exit 0
+          git commit -qm '자동: 웹용 사본, 영어 번역'
+          git pull --rebase -q
+          git push -q
+          # GITHUB_TOKEN으로 한 push는 Pages를 다시 만들지 않으므로 직접 요청
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
