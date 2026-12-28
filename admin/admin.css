@@ -51,3 +51,6 @@ nav li .mv { border: 0; padding: 7px; min-width: 32px; }
   header a { flex: 1; }
   .cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
+.hint { margin: 10px 0 0; font-size: 13px; color: #666; }
+.dropping #editor { outline: 2px dashed #06f; outline-offset: -8px; }
+@media (hover: none) { .hint { display: none; } }

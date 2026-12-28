@@ -233,6 +233,7 @@ function drawEditor() {
         if (!/^https:\/\/\S+$/.test(v) || !ytId(v)) return status('유튜브 영상 링크가 아니야.', true);
         p.images.push({ ref: v }); status(''); draw();
       })),
+    h('p', { className: 'hint', textContent: '파일을 이 화면에 끌어다 놓아도 돼. 사진 위에 놓으면 그 앞에 들어가.' }),
     photos,
     S.order.includes(n) ? h('div', { className: 'off' }, btn(p.isNew ? '새 프로젝트 취소' : '사이트에서 내리기', '프로젝트 내리기', () => {
       S.order = S.order.filter(x => x !== n);
@@ -242,7 +243,7 @@ function drawEditor() {
   $('editor').replaceChildren(box);
 }
 
-function addFiles(n, list) {
+function addFiles(n, list, at = S.proj[n].images.length) {
   const p = S.proj[n], bad = [];
   for (const file of list) {
     if (!/\.(jpe?g|png|gif|mp4|mov|webm)$/i.test(file.name)) { bad.push(`${file.name}: 지원하지 않는 형식`); continue; }
@@ -252,11 +253,33 @@ function addFiles(n, list) {
     const dot = clean.lastIndexOf('.');
     let ref = clean, k = 2;
     while (S.paths.has(`projects/${n}/${ref}`) || p.images.some(i => i.ref === ref)) ref = `${clean.slice(0, dot)}_${k++}${clean.slice(dot)}`;
-    p.images.push({ ref, file, url: URL.createObjectURL(file) });
+    p.images.splice(at++, 0, { ref, file, url: URL.createObjectURL(file) });
   }
   status(bad.join(' / '), bad.length > 0);
   draw();
 }
+
+/* Finder에서 끌어다 놓기: 사진 위에 놓으면 그 앞에, 다른 곳이면 맨 뒤에 */
+const dropping = on => document.body.classList.toggle('dropping', on);
+const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+addEventListener('dragover', e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); // 안 막으면 브라우저가 파일을 열면서 페이지를 떠난다
+  const ok = !S.busy && !!S.proj[S.cur];
+  e.dataTransfer.dropEffect = ok ? 'copy' : 'none';
+  dropping(ok);
+});
+addEventListener('dragleave', e => { if (!e.relatedTarget) dropping(false); });
+addEventListener('drop', e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  dropping(false);
+  if (S.busy || !S.proj[S.cur]) return;
+  const card = e.target.closest && e.target.closest('.photo');
+  const at = card ? [...card.parentNode.children].indexOf(card) : undefined;
+  const files = [...e.dataTransfer.files].sort((a, b) => a.name.localeCompare(b.name, 'ko', { numeric: true }));
+  addFiles(S.cur, files, at);
+});
 
 function newProject() {
   const name = prompt('새 프로젝트 제목');
