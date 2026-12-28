@@ -151,64 +151,6 @@
   "web": "web/문자로 누르다press with words/IMG_8619.jpg.web.jpg",
   "thumb": "web/문자로 누르다press with words/IMG_8619.jpg.thumb.jpg"
  },
- "projects/플라톤의 동굴/최종_1142.png": {
-  "web": "web/플라톤의 동굴/최종_1142.png.web.jpg",
-  "thumb": "web/플라톤의 동굴/최종_1142.png.thumb.jpg"
- },
- "projects/플라톤의 동굴/최종_1184.png": {
-  "web": "web/플라톤의 동굴/최종_1184.png.web.jpg",
-  "thumb": "web/플라톤의 동굴/최종_1184.png.thumb.jpg"
- },
- "projects/플라톤의 동굴/최종_1412.png": {
-  "web": "web/플라톤의 동굴/최종_1412.png.web.jpg",
-  "thumb": "web/플라톤의 동굴/최종_1412.png.thumb.jpg"
- },
- "projects/플라톤의 동굴/최종_1496.png": {
-  "web": "web/플라톤의 동굴/최종_1496.png.web.jpg",
-  "thumb": "web/플라톤의 동굴/최종_1496.png.thumb.jpg"
- },
- "projects/플라톤의 동굴/최종_1598.png": {
-  "web": "web/플라톤의 동굴/최종_1598.png.web.jpg",
-  "thumb": "web/플라톤의 동굴/최종_1598.png.thumb.jpg"
- },
- "projects/1995년 호그와트/img1.png": {
-  "web": "web/1995년 호그와트/img1.png.web.jpg",
-  "thumb": "web/1995년 호그와트/img1.png.thumb.jpg"
- },
- "projects/1995년 호그와트/img2.png": {
-  "web": "web/1995년 호그와트/img2.png.web.jpg",
-  "thumb": "web/1995년 호그와트/img2.png.thumb.jpg"
- },
- "projects/1995년 호그와트/img3.png": {
-  "web": "web/1995년 호그와트/img3.png.web.jpg",
-  "thumb": "web/1995년 호그와트/img3.png.thumb.jpg"
- },
- "projects/1995년 호그와트/img4.png": {
-  "web": "web/1995년 호그와트/img4.png.web.jpg",
-  "thumb": "web/1995년 호그와트/img4.png.thumb.jpg"
- },
- "projects/1995년 호그와트/img5.png": {
-  "thumb": "web/1995년 호그와트/img5.png.thumb.jpg"
- },
- "projects/1995년 호그와트/img6.png": {
-  "thumb": "web/1995년 호그와트/img6.png.thumb.jpg"
- },
- "projects/behead/screen1.png": {
-  "web": "web/behead/screen1.png.web.png",
-  "thumb": "web/behead/screen1.png.thumb.png"
- },
- "projects/behead/screen2.png": {
-  "web": "web/behead/screen2.png.web.png",
-  "thumb": "web/behead/screen2.png.thumb.png"
- },
- "projects/behead/screen3.png": {
-  "web": "web/behead/screen3.png.web.png",
-  "thumb": "web/behead/screen3.png.thumb.png"
- },
- "projects/behead/screen4.png": {
-  "web": "web/behead/screen4.png.web.png",
-  "thumb": "web/behead/screen4.png.thumb.png"
- },
  "projects/christmas card seriese/Artboard20copy@3x.png": {
   "web": "web/christmas card seriese/Artboard20copy@3x.png.web.jpg",
   "thumb": "web/christmas card seriese/Artboard20copy@3x.png.thumb.jpg"
@@ -232,5 +174,63 @@
  "projects/christmas card seriese/MerryChristmas.gif": {
   "web": "web/christmas card seriese/MerryChristmas.gif.mp4",
   "thumb": "web/christmas card seriese/MerryChristmas.gif.thumb.jpg"
+ },
+ "projects/플라톤의 동굴/최종_1142.png": {
+  "web": "web/플라톤의 동굴/최종_1142.png.web.jpg",
+  "thumb": "web/플라톤의 동굴/최종_1142.png.thumb.jpg"
+ },
+ "projects/플라톤의 동굴/최종_1184.png": {
+  "web": "web/플라톤의 동굴/최종_1184.png.web.jpg",
+  "thumb": "web/플라톤의 동굴/최종_1184.png.thumb.jpg"
+ },
+ "projects/플라톤의 동굴/최종_1412.png": {
+  "web": "web/플라톤의 동굴/최종_1412.png.web.jpg",
+  "thumb": "web/플라톤의 동굴/최종_1412.png.thumb.jpg"
+ },
+ "projects/플라톤의 동굴/최종_1496.png": {
+  "web": "web/플라톤의 동굴/최종_1496.png.web.jpg",
+  "thumb": "web/플라톤의 동굴/최종_1496.png.thumb.jpg"
+ },
+ "projects/플라톤의 동굴/최종_1598.png": {
+  "web": "web/플라톤의 동굴/최종_1598.png.web.jpg",
+  "thumb": "web/플라톤의 동굴/최종_1598.png.thumb.jpg"
+ },
+ "projects/behead/screen1.png": {
+  "web": "web/behead/screen1.png.web.png",
+  "thumb": "web/behead/screen1.png.thumb.png"
+ },
+ "projects/behead/screen2.png": {
+  "web": "web/behead/screen2.png.web.png",
+  "thumb": "web/behead/screen2.png.thumb.png"
+ },
+ "projects/behead/screen3.png": {
+  "web": "web/behead/screen3.png.web.png",
+  "thumb": "web/behead/screen3.png.thumb.png"
+ },
+ "projects/behead/screen4.png": {
+  "web": "web/behead/screen4.png.web.png",
+  "thumb": "web/behead/screen4.png.thumb.png"
+ },
+ "projects/1995년 호그와트/img1.png": {
+  "web": "web/1995년 호그와트/img1.png.web.jpg",
+  "thumb": "web/1995년 호그와트/img1.png.thumb.jpg"
+ },
+ "projects/1995년 호그와트/img2.png": {
+  "web": "web/1995년 호그와트/img2.png.web.jpg",
+  "thumb": "web/1995년 호그와트/img2.png.thumb.jpg"
+ },
+ "projects/1995년 호그와트/img3.png": {
+  "web": "web/1995년 호그와트/img3.png.web.jpg",
+  "thumb": "web/1995년 호그와트/img3.png.thumb.jpg"
+ },
+ "projects/1995년 호그와트/img4.png": {
+  "web": "web/1995년 호그와트/img4.png.web.jpg",
+  "thumb": "web/1995년 호그와트/img4.png.thumb.jpg"
+ },
+ "projects/1995년 호그와트/img5.png": {
+  "thumb": "web/1995년 호그와트/img5.png.thumb.jpg"
+ },
+ "projects/1995년 호그와트/img6.png": {
+  "thumb": "web/1995년 호그와트/img6.png.thumb.jpg"
  }
 }
