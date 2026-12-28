@@ -24,7 +24,7 @@ main { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
 nav { padding: 20px; border-right: 1px solid #000; min-height: calc(100vh - 58px); }
 nav ol, nav ul { list-style: none; margin: 14px 0; padding: 0; }
 nav li { display: flex; align-items: stretch; border-bottom: 1px solid #ccc; }
-nav li .name { flex: 1; min-width: 0; border: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav li .name { cursor: inherit; background: none; flex: 1; min-width: 0; border: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 nav li.on .name { font-weight: 700; }
 nav li .mv { border: 0; padding: 7px; min-width: 32px; }
 #editor { padding: 20px; max-width: 1000px; }
@@ -34,7 +34,12 @@ nav li .mv { border: 0; padding: 7px; min-width: 32px; }
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
 .photo { border: 1px solid #ccc; min-width: 0; }
 .photo.thumb { border-color: #000; outline: 1px solid #000; }
-.photo.over { outline: 2px dashed #06f; }
+.photo, #list li { cursor: grab; }
+.dragged { opacity: .35; }
+.photo.before { box-shadow: -7px 0 0 -3px #06f; }
+.photo.after { box-shadow: 7px 0 0 -3px #06f; }
+#list li.before { box-shadow: 0 -3px 0 #06f; }
+#list li.after { box-shadow: 0 3px 0 #06f; }
 .photo img, .photo video { display: block; width: 100%; height: 110px; object-fit: contain; background: #f4f4f4; pointer-events: none; }
 .photo p { margin: 0; padding: 4px 6px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .photo div { display: flex; }

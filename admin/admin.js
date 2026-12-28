@@ -176,10 +176,57 @@ function drawList() {
     li.querySelectorAll('button:not(.name)').forEach(b => { b.className = 'mv'; });
     return li;
   }));
+  sortable($('list'), S.order, false);
   $('hidden-box').hidden = !S.hidden.length;
   $('hidden-list').replaceChildren(...S.hidden.map(n => h('li', {},
     h('button', { type: 'button', className: 'name', textContent: title(n), onclick: () => { S.cur = n; draw(); } }),
     btn('다시 올리기', `${title(n)} 다시 올리기`, () => { S.hidden = S.hidden.filter(x => x !== n); S.order.push(n); S.cur = n; draw(); }))));
+}
+
+/* 끌어서 순서 바꾸기. 놓일 자리는 파란 선으로 보인다 */
+function sortable(box, arr, across) {
+  const items = [...box.children];
+  let from = null, to = null;
+  const clear = () => items.forEach(el => el.classList.remove('before', 'after', 'dragged'));
+  const spot = e => {
+    // 항목 사이 빈틈에 놓아도 되도록 가장 가까운 항목을 고른다
+    let best = 0, min = Infinity;
+    items.forEach((el, i) => {
+      const q = el.getBoundingClientRect();
+      const dx = Math.max(q.left - e.clientX, 0, e.clientX - q.right), dy = Math.max(q.top - e.clientY, 0, e.clientY - q.bottom);
+      const d = dx * dx + dy * dy;
+      if (d < min) { min = d; best = i; }
+    });
+    const q = items[best].getBoundingClientRect();
+    return [best, across ? e.clientX > q.left + q.width / 2 : e.clientY > q.top + q.height / 2];
+  };
+  items.forEach((el, i) => {
+    el.draggable = !S.busy;
+    el.ondragstart = e => {
+      from = i;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', '');
+      setTimeout(() => el.classList.add('dragged'));
+    };
+    el.ondragend = () => { from = to = null; clear(); };
+  });
+  box.ondragover = e => {
+    if (from === null) return;
+    e.preventDefault();
+    const [i, after] = spot(e);
+    to = i + (after ? 1 : 0);
+    items.forEach((el, k) => {
+      el.classList.toggle('before', k === i && !after);
+      el.classList.toggle('after', k === i && after);
+    });
+  };
+  box.ondrop = e => {
+    if (from === null || to === null) return;
+    e.preventDefault();
+    const at = to > from ? to - 1 : to;
+    arr.splice(at, 0, arr.splice(from, 1)[0]);
+    draw();
+  };
 }
 
 const ytId = s => (s.match(/[?&]v=([^&]+)/) || s.match(/youtu\.be\/([^?&]+)/) || [])[1];
@@ -201,23 +248,18 @@ function drawEditor() {
   const n = S.cur, p = S.proj[n];
   if (!p) return $('editor').replaceChildren();
   const auto = h('input', { type: 'checkbox', checked: p.auto, disabled: S.busy, onchange: e => { p.auto = e.target.checked; } });
-  let from = null;
   const photos = h('div', { className: 'photos' }, ...p.images.map((im, i) => {
     const isThumb = p.thumb ? p.thumb === im.ref : i === 0;
-    const card = h('div', { className: 'photo' + (isThumb ? ' thumb' : ''), draggable: !S.busy },
+    const card = h('div', { className: 'photo' + (isThumb ? ' thumb' : '') },
       preview(n, im), h('p', { textContent: im.ref, title: im.ref }),
       h('div', {},
         btn('←', '앞으로', () => { swap(p.images, i, i - 1); draw(); }, i === 0),
         btn('→', '뒤로', () => { swap(p.images, i, i + 1); draw(); }, i === p.images.length - 1),
         btn(isThumb ? '★' : '☆', '썸네일로 쓰기', () => { p.thumb = im.ref; draw(); }),
         btn('✕', '빼기', () => { p.images.splice(i, 1); if (p.thumb === im.ref) p.thumb = ''; draw(); })));
-    card.ondragstart = e => { from = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); };
-    card.ondragover = e => { if (from !== null) { e.preventDefault(); card.classList.add('over'); } };
-    card.ondragleave = () => card.classList.remove('over');
-    card.ondrop = e => { if (from === null) return; e.preventDefault(); e.stopPropagation(); p.images.splice(i, 0, p.images.splice(from, 1)[0]); draw(); };
-    card.ondragend = () => { from = null; };
     return card;
   }));
+  sortable(photos, p.images, true);
   const pick = h('input', { type: 'file', multiple: true, hidden: true, accept: 'image/jpeg,image/png,image/gif,video/mp4,video/quicktime', onchange: e => addFiles(n, e.target.files) });
   const link = h('input', { placeholder: '유튜브 링크', disabled: S.busy });
   link.setAttribute('aria-label', '유튜브 링크');
@@ -233,7 +275,7 @@ function drawEditor() {
         if (!/^https:\/\/\S+$/.test(v) || !ytId(v)) return status('유튜브 영상 링크가 아니야.', true);
         p.images.push({ ref: v }); status(''); draw();
       })),
-    h('p', { className: 'hint', textContent: '파일을 이 화면에 끌어다 놓아도 돼. 사진 위에 놓으면 그 앞에 들어가.' }),
+    h('p', { className: 'hint', textContent: '사진을 끌면 순서가 바뀌어. 파일을 이 화면에 끌어다 놓으면 추가되고, 사진 위에 놓으면 그 앞에 들어가.' }),
     photos,
     S.order.includes(n) ? h('div', { className: 'off' }, btn(p.isNew ? '새 프로젝트 취소' : '사이트에서 내리기', '프로젝트 내리기', () => {
       S.order = S.order.filter(x => x !== n);
