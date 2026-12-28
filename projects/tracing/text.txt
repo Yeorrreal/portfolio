@@ -1,7 +1,7 @@
 titleKo: Tracing
 descKo: 다양한 인물을 상징하는 포즈인, 어깨 위에 양을 매고 있는 모습을 모아보았습니다. 이후 룰렛의 형태로 만들어 같은 포즈로 새로운 해석을 유도해보았습니다.
 titleEn: Tracing
-descEn: An exploration of how similar postures acquire different meanings across time and culture. Where does the identity of an image originate, and can a single culture truly own a particular form? Spin the roulette to create your own Christophoros.
+descEn: A collection of figures carrying a sheep on their shoulders, a pose that has come to symbolize many different people. The images were then made into a roulette, inviting new interpretations of the same pose.
 layout: text img img img img img img img
 images: 김여진_tracing대표작.png https://youtu.be/A5UgMcVs5-4 김여진_tracing2.JPG P1049786.MP4 yeorreal_A_realistic_straight-on_photograph_of_a_blank_vintag_fd8feb4b-8c2f-4eb4-b5b3-f41dc7403298_3.png P1049968.JPG 김여진_tracing.JPG
-translate: desc
+translate: 

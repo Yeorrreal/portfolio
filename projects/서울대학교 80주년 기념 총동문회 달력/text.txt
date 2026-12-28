@@ -1,7 +1,7 @@
 titleKo: 서울대 종합화 80주년 기념 총동창회 달력
 descKo: 총동창회 회원분들께 드리는 서울대학교 종합화 80주년 기념 달력의 일러스트레이션 일부와 전체 편집 및 구성을 담당했습니다.
 titleEn: 80th Anniversary SNU Alumni Calendar
-descEn: Team project of six — responsible for editorial design of the calendar spreads.
+descEn: A calendar for members of the SNU Alumni Association, marking the 80th anniversary of Seoul National University's integration. Responsible for part of the illustrations and for the overall editorial design and composition.
 layout: text img img img
 images: Gemini_Generated_Image_ad3b55ccd0ccc8e8.png 0817_7월_후보정.png screen1.png
-translate: desc
+translate: 

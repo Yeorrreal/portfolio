@@ -5,4 +5,4 @@ descEn: A comparative study of two diaries — one written as an elementary scho
 layout: text img img img img img img img
 images: IMG_8621.jpg 아카이빙7.jpg 아카이빙9.jpg 아카이빙10.jpg 아카이빙11.jpg 아카이빙12.jpg IMG_8619.jpg
 thumb: IMG_8619.jpg
-translate: desc
+translate: 
