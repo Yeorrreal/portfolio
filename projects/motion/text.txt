@@ -1,6 +1,6 @@
-titleKo: Motion
+titleKo: Spring
 descKo: 
-titleEn: Motion
-descEn: A motion design piece.
+titleEn: Spring
+descEn: 
 layout: text img
 images: https://www.youtube.com/watch?v=W0FLvXiSDm4
