@@ -1,5 +1,5 @@
 titleKo: 플라톤의 동굴
-descKo: 플라톤의 동굴 비유를 1인칭 시점으로 설명한 모션그래픽.
+descKo: 플라톤의 동굴 비유를 1인칭 시점으로 설명한 모션그래픽입니다.
 titleEn: Plato's Cave
 descEn: A motion graphic that explains Plato's Allegory of the Cave from a first-person point of view.
 layout: text img img img img img img

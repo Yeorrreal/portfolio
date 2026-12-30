@@ -1,5 +1,5 @@
 titleKo: Christmas Card Series
-descKo: 매 년 만드는 크리스마스 카드. 인터랙티브 웹부터 모션그래픽, 실크스크린 및 석판화 등 다양한 기법을 활용해 크리스마스를 기념한다.
+descKo: 매 년 만드는 크리스마스 카드입니다. 인터랙티브 웹부터 모션그래픽, 실크스크린 및 석판화 등 다양한 기법을 활용해 크리스마스를 기념합니다.
 titleEn: Christmas Card Series
 descEn: Christmas cards made every year, celebrating the season through a range of techniques, from interactive web and motion graphics to screen printing and lithography.
 layout: text img img img img img img

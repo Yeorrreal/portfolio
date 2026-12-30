@@ -1,5 +1,5 @@
 titleKo: 아고라 링
-descKo: 고대 철학자들의 논쟁을 링 위의 싸움으로 재해석한 철학 게임.
+descKo: 고대 철학자들의 논쟁을 링 위의 싸움으로 재해석한 철학 게임입니다.
 titleEn: Agora Ring
 descEn: A philosophy game reinterpreting the debates of ancient philosophers as bouts in a boxing ring.
 playUrl: https://yeorrreal.github.io/agora-ring/?fbclid=PAdGRleAVGP8VleHRuA2FlbQIxMQBwZG9mAmZkaWQWUQxGYlW9HZCwR2PyyAhA_Ri4hqCMKXNydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp81D_qL4plh4gWyK8_gsDJpJ-Ak6y_-lIRV4OGWDtKHkXtO2XC4ZqwAvwFu1_aem_GL3x7_lrXN9YDuhSFp9zMQ
