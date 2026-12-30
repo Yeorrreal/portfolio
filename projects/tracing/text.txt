@@ -1,5 +1,5 @@
 titleKo: Tracing
-descKo: 다양한 인물을 상징하는 포즈인, 어깨 위에 양을 매고 있는 모습을 모아보았습니다. 이후 룰렛의 형태로 만들어 같은 포즈로 새로운 해석을 유도해보았습니다.
+descKo: 다양한 인물을 상징하는 포즈인, 어깨 위에 양을 메고 있는 모습을 모아 보았습니다. 이후 룰렛의 형태로 만들어 같은 포즈로 새로운 해석을 유도해 보았습니다.
 titleEn: Tracing
 descEn: A collection of figures carrying a sheep on their shoulders, a pose that has come to symbolize many different people. The images were then made into a roulette, inviting new interpretations of the same pose.
 layout: text img img img img img img img

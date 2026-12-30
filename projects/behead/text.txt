@@ -1,5 +1,5 @@
 titleKo: Behead
-descKo: 손쓸 새 없이 머리가 뚝 떨어져버립니다. 미련 가득한 이별의 감정을 비현실적인 설정으로 풀어낸 단편 애니메이션입니다.
+descKo: 손쓸 새 없이 머리가 뚝 떨어져 버립니다. 미련 가득한 이별의 감정을 비현실적인 설정으로 풀어낸 단편 애니메이션입니다.
 titleEn: Behead
 descEn: Before anything can be done, the head simply drops off. A short animation that tells the feelings of a breakup full of lingering attachment through a surreal premise.
 layout: text img img img img img
