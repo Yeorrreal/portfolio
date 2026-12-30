@@ -1,0 +1,7 @@
+titleKo: 서울대학교 디자인과 졸업주간 도록
+descKo: 서울대학교 디자인과의 졸업주간 도록을 작업했습니다. 졸업주간의 컨셉을 편집을 통해 어떻게 디자인할 수 있을지 4인의 팀원과 함께 고민했습니다. 레이아웃을 담당했으며, 표지 및 컨셉 구상에 참여했습니다. 모노톤의 간결한 브랜딩과, '헤멤'이라는 컨셉이 함께 드러날 수 있도록 구성했습니다.
+titleEn: 
+descEn: 
+translate: desc title
+layout: text img img img img
+images: book_mockup_gray_cover.png book_mockup_pages_10-11.png book-mockup-4096x3072_(11).png book-mockup-4096x3072_(7).png
